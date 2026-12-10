@@ -4,6 +4,10 @@
 
 > **1枚のイラストや写真から、Gemini Nano Banana 3 × Blender 5.x × Android OpenGL ES 3.0 を使って、ジャイロ連動の3Dライブ壁紙＆アニメRPGゲーム画面風ホームランチャーAPKを自動生成する Agent Skill。**
 
+![3Dジャイロライブ壁紙＆ランチャー パイプライン紹介](assets/showcase_promo.png)
+
+![Nano Banana 3 2KネイティブRGBA分解＆深度マップシート](assets/showcase_layers.png)
+
 [maobao-ai/banana3-25d-parallax](https://github.com/maobao-ai/banana3-25d-parallax) の2.5Dパララックス設計を参考に、動画生成にとどまらず**実機Androidでヌルヌル動くリアルタイム3Dアプリ（APK）**まで一気通貫で構築します。
 
 ---

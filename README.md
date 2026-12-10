@@ -4,6 +4,10 @@
 
 > **Turn ONE flat illustration or photo into a hardware-gyroscope Android 3D Live Wallpaper & Anime RPG Game-Lobby Home Launcher APK using Gemini Nano Banana 3, Blender 5.x, and OpenGL ES 3.0.**
 
+![3D Gyro Wallpaper & Launcher Pipeline Showcase](assets/showcase_promo.png)
+
+![Nano Banana 3 2K Native RGBA Layer Decomposition & Depth Map](assets/showcase_layers.png)
+
 Inspired by [maobao-ai/banana3-25d-parallax](https://github.com/maobao-ai/banana3-25d-parallax), this Agent Skill goes beyond flat video parallax to generate genuine **real-time interactive 3D Android apps**:
 
 ```mermaid
