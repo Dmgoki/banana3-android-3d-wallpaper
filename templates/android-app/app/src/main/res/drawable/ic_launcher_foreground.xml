@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Celestial astrolabe outer ring -->
+    <path
+        android:strokeColor="#C47DFF"
+        android:strokeWidth="2.4"
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z" />
+    <path
+        android:strokeColor="#7BD9FF"
+        android:strokeWidth="1.2"
+        android:pathData="M54,31 A23,23 0 1,1 53.99,31 Z" />
+    <!-- Iconic glowing 4-point arcane star crystal -->
+    <path
+        android:fillColor="#F4D2F8"
+        android:pathData="M54,22 L59,49 L86,54 L59,59 L54,86 L49,59 L22,54 L49,49 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,34 L56.8,51.2 L74,54 L56.8,56.8 L54,74 L51.2,56.8 L34,54 L51.2,51.2 Z" />
+</vector>

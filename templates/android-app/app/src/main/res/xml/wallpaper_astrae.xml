@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/wallpaper_description"
+    android:settingsActivity="com.astrae.parallax3d.launcher.LauncherActivity"
+    android:showMetadataInPreview="true"
+    android:thumbnail="@mipmap/ic_launcher" />

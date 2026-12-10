@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AstraeParallax3D" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/astrae_violet</item>
+        <item name="colorSecondary">@color/astrae_cyan</item>
+        <item name="android:windowBackground">@color/astrae_obsidian</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

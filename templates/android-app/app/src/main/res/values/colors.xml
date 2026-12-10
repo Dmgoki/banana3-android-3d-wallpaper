@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="astrae_obsidian">#101118</color>
+    <color name="astrae_surface">#CC141522</color>
+    <color name="astrae_violet">#C47DFF</color>
+    <color name="astrae_violet_soft">#9A56A8</color>
+    <color name="astrae_cyan">#7BD9FF</color>
+    <color name="astrae_alabaster">#F3F4F8</color>
+    <color name="astrae_muted">#9EA4BE</color>
+</resources>

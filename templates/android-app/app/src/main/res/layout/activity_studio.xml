@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/astrae_obsidian"
+    android:paddingTop="44dp"
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:letterSpacing="0.1"
+                android:text="NANO BANANA 3 // 3D STUDIO"
+                android:textColor="@color/astrae_violet"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnBackStudio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_chip"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="戻る"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="お好みのイラストや写真を gemini-nano-banana-3 で自動深度解析＆RGBAレイヤー分解し、リアルタイム3Dリリーフ壁紙に変換します。"
+            android:textColor="@color/astrae_muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Gemini API Key (端末内のみ保存)"
+            android:textColor="@color/astrae_alabaster"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/editApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_game_hud_card"
+            android:hint="Gemini APIキーを入力 (AQ... / AIza...)"
+            android:inputType="textPassword"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/astrae_alabaster"
+            android:textColorHint="@color/astrae_muted"
+            android:textSize="13sp" />
+
+        <ImageView
+            android:id="@+id/imgSelectedPreview"
+            android:layout_width="match_parent"
+            android:layout_height="280dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_game_hud_card"
+            android:contentDescription="Selected artwork preview"
+            android:padding="6dp"
+            android:scaleType="fitCenter" />
+
+        <Button
+            android:id="@+id/btnPickImage"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:text="ギャラリーから画像を選択" />
+
+        <Button
+            android:id="@+id/btnGenerate3D"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="@color/astrae_violet"
+            android:text="✦ Nano Banana 3 で深度解析＆3D化"
+            android:textColor="#101118"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/studioProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtStudioStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="monospace"
+            android:text="待機中 — デフォルトの『黒鷺澪 (Blender 3D)』はオフラインで常時動作します。"
+            android:textColor="@color/astrae_cyan"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

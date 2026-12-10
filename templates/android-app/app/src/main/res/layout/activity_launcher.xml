@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/astrae_obsidian">
+
+    <!-- Full-screen 60-120fps OpenGL ES 3.0 Gyro Parallax 3D Canvas -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Game-Lobby HUD Layer (can be toggled clean with 1 tap) -->
+    <RelativeLayout
+        android:id="@+id/hudOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingTop="44dp"
+        android:paddingBottom="34dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <!-- TOP-LEFT: Astrae Oratio Stylized Clock, Battery SYNC Bar & Live Gyro Telemetry -->
+        <LinearLayout
+            android:id="@+id/statusHudCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentStart="true"
+            android:background="@drawable/bg_game_hud_card"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.18"
+                android:text="ASTRAE // LOBBY 3D"
+                android:textColor="@color/astrae_violet"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextClock
+                android:id="@+id/hudClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-light"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:includeFontPadding="false"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="38sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/hudDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.12"
+                android:text="DEC 10 // THU"
+                android:textColor="@color/astrae_muted"
+                android:textSize="11sp" />
+
+            <!-- Battery SYNC Gauge -->
+            <LinearLayout
+                android:layout_width="156dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/hudBatteryText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="SYNC 100%"
+                    android:textColor="@color/astrae_cyan"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/hudBatteryBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="4dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:max="100"
+                    android:progress="100"
+                    android:progressTint="@color/astrae_violet"
+                    android:progressBackgroundTint="#33FFFFFF" />
+            </LinearLayout>
+
+            <!-- Live 3D Gyro Telemetry -->
+            <TextView
+                android:id="@+id/hudGyroTelemetry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:text="GYRO ● 60FPS  X:+0.00 Y:+0.00"
+                android:textColor="#BBF4D2F8"
+                android:textSize="9sp" />
+        </LinearLayout>
+
+        <!-- TOP-RIGHT: Mio's 3 Interactive Expression Portraits (Homage to Original Poster) -->
+        <LinearLayout
+            android:id="@+id/expressionRail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:letterSpacing="0.14"
+                android:text="MOOD"
+                android:textColor="#CCF4D2F8"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/exprCard1"
+                android:layout_width="54dp"
+                android:layout_height="68dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_expr_selected"
+                android:contentDescription="Expression 1"
+                android:padding="3dp"
+                android:scaleType="fitCenter" />
+
+            <ImageView
+                android:id="@+id/exprCard2"
+                android:layout_width="54dp"
+                android:layout_height="68dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_expr_normal"
+                android:contentDescription="Expression 2"
+                android:padding="3dp"
+                android:scaleType="fitCenter" />
+
+            <ImageView
+                android:id="@+id/exprCard3"
+                android:layout_width="54dp"
+                android:layout_height="68dp"
+                android:background="@drawable/bg_expr_normal"
+                android:contentDescription="Expression 3"
+                android:padding="3dp"
+                android:scaleType="fitCenter" />
+        </LinearLayout>
+
+        <!-- VOICE DIALOGUE BUBBLE (Anime RPG Lobby Quote Box) -->
+        <LinearLayout
+            android:id="@+id/dialogueBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/quickActionsRow"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_game_hud_card"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="黒鷺 澪  //  KUROSAGI MIO"
+                    android:textColor="@color/astrae_violet"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.1" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="#44C47DFF" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="古書店朦月堂"
+                    android:textColor="@color/astrae_cyan"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/dialogueText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="2dp"
+                android:text="「はいはーい！主任〜、久しぶり〜。あれ〜、初めましてだっけ？」"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- QUICK ACTION STRIP: Set Live Wallpaper / Nano Banana 3 Studio / 3D Tuning / Set Launcher -->
+        <LinearLayout
+            android:id="@+id/quickActionsRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/commandDock"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnSetWallpaper"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1.15"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_glow_button"
+                android:gravity="center"
+                android:text="✦ ライブ壁紙に設定"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnStudioNb3"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_pill_chip"
+                android:gravity="center"
+                android:text="🍌 NB3 3D変換"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnTuning"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="0.8"
+                android:background="@drawable/bg_pill_chip"
+                android:gravity="center"
+                android:text="⚙ 3D調整"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- BOTTOM: Skewed Anime RPG Command Dock (Real Functional Launcher Dock) -->
+        <LinearLayout
+            android:id="@+id/commandDock"
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/bg_game_dock"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <TextView
+                android:id="@+id/dockPhone"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="CALL\n電話"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/dockBrowser"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="NET\nブラウザ"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/dockApps"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1.35"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_glow_button"
+                android:gravity="center"
+                android:letterSpacing="0.1"
+                android:text="◆ APPS"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/dockCamera"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="CAM\nカメラ"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/dockHomeSettings"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="HOME\nランチャー"
+                android:textColor="@color/astrae_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- Discreet Floating HUD Show/Hide Pill (always accessible even in Clean 3D View mode!) -->
+    <TextView
+        android:id="@+id/btnToggleHud"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="42dp"
+        android:background="@drawable/bg_pill_chip"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="EYE // HUD"
+        android:textColor="#CCF4D2F8"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+    <!-- SLIDE-UP 3D DEPTH & GYRO TUNING PANEL -->
+    <ScrollView
+        android:id="@+id/tuningPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#EE0E0F19"
+        android:padding="18dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:letterSpacing="0.12"
+                    android:text="3D PARALLAX &amp; GYRO TUNING"
+                    android:textColor="@color/astrae_violet"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnCloseTuning"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_chip"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:text="閉じる ✕"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="3D深度プリセット (Depth Intensity)"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPresetLow"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:padding="0dp"
+                    android:text="LOW"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnPresetMed"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:padding="0dp"
+                    android:text="MED"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnPresetHigh"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:padding="0dp"
+                    android:text="HIGH"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnPresetExtreme"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:padding="0dp"
+                    android:text="MAX"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtGyroLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="ジャイロ感度: 1.15x"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/seekGyro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="200"
+                android:progress="90" />
+
+            <TextView
+                android:id="@+id/txtReliefLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Blender 3Dリリーフ立体強度: 1.10x"
+                android:textColor="@color/astrae_alabaster"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/seekRelief"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="200"
+                android:progress="110" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchAstrolabe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:checked="true"
+                android:text="Blender 3D 天球儀リング &amp; 結晶スター"
+                android:textColor="@color/astrae_alabaster" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchEmblems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Astrae Oratio ロゴ &amp; キャラクター名プレート"
+                android:textColor="@color/astrae_alabaster" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchParticles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="3D 魔法星屑パーティクル &amp; タップ波紋"
+                android:textColor="@color/astrae_alabaster" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnRecenterGyro"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:text="ジャイロ中心リセット"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnResetDefaultScene"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="黒鷺澪(標準)に戻す"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- FULL-SCREEN GAME-STYLE APP DRAWER OVERLAY -->
+    <LinearLayout
+        android:id="@+id/appDrawerOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#EA0C0D16"
+        android:orientation="vertical"
+        android:paddingTop="44dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:letterSpacing="0.15"
+                android:text="INSTALLED APPS // GRIMOIRE"
+                android:textColor="@color/astrae_violet"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnCloseDrawer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_chip"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="閉じる ✕"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/searchAppInput"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_game_hud_card"
+            android:hint="アプリを検索..."
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/astrae_alabaster"
+            android:textColorHint="@color/astrae_muted"
+            android:textSize="14sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/appDrawerRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+local.properties
+*.apk
+.gradle/
+.kotlin/
+build/
+app/build/
+.idea/
+tasks/
